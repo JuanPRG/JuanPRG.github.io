@@ -126,6 +126,7 @@ a:hover { color: var(--gold); text-decoration-color: var(--gold); }
 .case figure { margin: 0; }
 .case figure img { width: 100%; border: 1px solid var(--rule); background: var(--bg-2); }
 .case figure .shot-tall { width: auto; max-height: 36rem; margin-inline: auto; border: 0; padding: clamp(1rem, 3vw, 2.5rem); background: radial-gradient(circle at 50% 40%, #1d2a24, var(--bg-2) 70%); box-sizing: content-box; max-width: calc(100% - 2 * clamp(1rem, 3vw, 2.5rem)); }
+.case .video { display: block; width: 100%; aspect-ratio: 16 / 9; border: 1px solid var(--rule); background: var(--bg-2); }
 figcaption { font: .74rem var(--f-mono); color: var(--muted); margin-top: .7rem; }
 .case-body { display: grid; gap: clamp(1.5rem, 1rem + 2vw, 3rem); }
 @media (min-width: 48rem) { .case-body { grid-template-columns: 1.1fr 1.1fr .9fr; } }

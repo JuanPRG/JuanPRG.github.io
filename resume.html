@@ -30,6 +30,8 @@
   .sub { color: var(--muted); font-size: 8.8pt; }
   .skills p { margin: 0 0 1.5pt; }
   .skills b { font-weight: 600; }
+  .product { margin: 5pt 0 0; }
+  .item:has(.product) { break-inside: auto; }
 </style>
 </head>
 <body>
@@ -40,23 +42,32 @@
   </header>
 
   <h2>Summary</h2>
-  <p>Software developer (Seneca CPA, 2026) who ships to real users: a Chrome Web Store extension with a live REST API, an Android game with LAN co-op tuned on real phones, and an in-browser ML tool. I build with AI coding agents and own the parts that decide quality: architecture, review, automated testing, on-device performance work, security and releases. Native English and Spanish speaker.</p>
+  <p>Software developer (Seneca CPA, 2026) running my own independent studio, Fatman Studios: an Android action game with LAN co-op tuned on real phones, and a Chrome Web Store extension with a live REST API. I build with AI coding agents and own the parts that decide quality: game and product design, architecture, review, automated testing, on-device performance work, security and releases. Native English and Spanish speaker.</p>
 
   <h2>Technical Skills</h2>
   <div class="skills">
     <p><b>Languages:</b> JavaScript (ES modules), Python, TypeScript, GDScript, SQL, HTML/CSS, C, C++, Java</p>
-    <p><b>Web and APIs:</b> Chrome Extensions (Manifest V3, service workers, offscreen documents), REST APIs, OpenAPI, Node.js, Express, Next.js, Vite; earlier work: Spring Boot</p>
-    <p><b>Testing and quality:</b> Playwright (end-to-end), node:test, Jest, Vitest, pytest, Hurl, headless test runners</p>
-    <p><b>Cloud and DevOps:</b> AWS (ECS, ECR, S3, DynamoDB, Cognito), Vercel (serverless functions, Blob), Docker, GitHub Actions CI/CD, Git, Linux</p>
-    <p><b>AI and ML:</b> LLM APIs (Gemini, Groq, OpenRouter), multi-provider failover, prompt design, TensorFlow, PyTorch, ONNX Runtime Web (WebGPU)</p>
-    <p><b>Mobile, game and graphics:</b> Godot 4, Android builds, ENet networking, shaders, GPU instancing, GSAP, WebGL, Blender Python, Perfetto profiling, adb</p>
+    <p><b>Web &amp; APIs:</b> Chrome Extensions (Manifest V3, service workers, offscreen documents), REST APIs, OpenAPI, Node.js, Express, Next.js, Vite; earlier work: Spring Boot</p>
+    <p><b>Testing &amp; quality:</b> Playwright (end-to-end), node:test, Jest, Vitest, pytest, Hurl, headless test runners</p>
+    <p><b>Cloud &amp; DevOps:</b> AWS (ECS, ECR, S3, DynamoDB, Cognito), Vercel (serverless functions, Blob), Docker, GitHub Actions CI/CD, Git, Linux</p>
+    <p><b>AI &amp; ML:</b> LLM APIs (Gemini, Groq, OpenRouter), multi-provider failover, prompt design, TensorFlow, PyTorch, ONNX Runtime Web (WebGPU)</p>
+    <p><b>Mobile, game &amp; graphics:</b> Godot 4, Android builds, ENet networking, shaders, GPU instancing, GSAP, WebGL, Blender Python, Perfetto profiling, adb</p>
     <p><b>Databases:</b> SQLite; coursework: Oracle SQL, MySQL, MongoDB</p>
     <p><b>AI-assisted development:</b> Claude Code and Codex agent workflows, git worktrees, written handover specs, test-gated review</p>
   </div>
 
-  <h2>Projects</h2>
+  <h2>Experience</h2>
   <div class="item">
-    <div class="row"><span><strong>Tailorune</strong> — Chrome extension and API for resume tailoring · JavaScript, MV3, Vercel</span><span class="when">Aug 2026 – Present</span></div>
+    <div class="row"><span><strong>Founder, Software &amp; Game Developer</strong> — Fatman Studios (independent studio), Toronto, ON</span><span class="when">Aug 2026 – Present</span></div>
+    <p class="product"><strong>Black Powder Crusade</strong> — Android action roguelite with LAN co-op · Godot 4.7, GDScript, ENet · in development</p>
+    <ul>
+      <li>Designed the game: 20-round runs with a duel at round 5 and bosses at rounds 10 and 20, builds assembled from guns, level-up offers and relics, and same-Wi-Fi co-op for 2–4 phones; tuned balance from playtests on two Android phones.</li>
+      <li>Led profiling with Perfetto on a Pixel 6a that showed the game was CPU-bound, then shipped the move of physics to 30 Hz with interpolation, raising late-game median frame rate from 37 to 59 FPS.</li>
+      <li>Caught on real phones that players joining co-op silently lost inputs, and shipped the fix for an ENet bandwidth cap (~6 B/s) in Godot's server setup, covered by a 4-peer multi-process network test.</li>
+      <li>Held 60 FPS with 200 enemies and ~290 bullets on a Pixel 10 Pro XL by drawing each enemy type in one instanced, GPU-animated draw call and replacing physics-area hit tests with a spatial grid.</li>
+      <li>Led a multi-agent workflow (Claude Code, Codex) with git worktrees and written handover specs, approving every commit after on-device testing, backed by 150+ headless test scripts and an adb test harness.</li>
+    </ul>
+    <p class="product"><strong>Tailorune</strong> — Chrome extension and API for resume tailoring · JavaScript, Chrome MV3, Vercel, Playwright · live</p>
     <p class="sub">chromewebstore.google.com/detail/tailorune/chnibpoikgjckekkgpoeejdnmempllkh · github.com/JuanPRG/tailorune</p>
     <ul>
       <li>Replaced my earlier Python desktop app and its 490 MB Windows installer with a serverless Chrome MV3 extension that runs its pipeline in an offscreen document, published on the Chrome Web Store (v2.3.3).</li>
@@ -67,14 +78,14 @@
     </ul>
   </div>
   <div class="item">
-    <div class="row"><span><strong>Black Powder Crusade</strong> — Android action game with LAN co-op · Godot 4.7, GDScript, ENet</span><span class="when">Sep 2026 – Present</span></div>
+    <div class="row"><span><strong>Co-op Support Services Officer (SLG Leader)</strong> — Seneca Polytechnic, Toronto, ON</span><span class="when">May 2025 – Jan 2026</span></div>
     <ul>
-      <li>Led profiling with Perfetto on a Pixel 6a that showed the game was CPU-bound, then shipped the move of physics to 30 Hz with interpolation, raising late-game median frame rate from 37 to 59 FPS.</li>
-      <li>Caught on real phones that players joining co-op silently lost inputs, and shipped the fix for an ENet bandwidth cap (~6 B/s) in Godot's server setup, covered by a 4-peer multi-process network test.</li>
-      <li>Held 60 FPS with 200 enemies and ~290 bullets on a Pixel 10 Pro XL by drawing each enemy type in one instanced, GPU-animated draw call and replacing physics-area hit tests with a spatial grid.</li>
-      <li>Led a multi-agent workflow (Claude Code, Codex) with git worktrees and written handover specs, approving every commit after on-device testing, backed by 150+ headless test scripts and an adb test harness.</li>
+      <li>Collaborated with faculty and Learning Centre staff to plan and run peer-led study sessions for IPC144 (C programming), OOP244 (object-oriented C++) and OPS145 (Linux).</li>
+      <li>Facilitated sessions for first-year programming students, explaining C, C++ and Linux concepts to mixed-skill groups.</li>
     </ul>
   </div>
+
+  <h2>Projects</h2>
   <div class="item">
     <div class="row"><span><strong>Studio Cutouts</strong> — in-browser product photo studio · TypeScript, PyTorch, ONNX Runtime Web</span><span class="when">Nov 2026</span></div>
     <p class="sub">studio-cutouts.vercel.app · github.com/JuanPRG/studio-cutouts</p>
@@ -92,6 +103,7 @@
   </div>
   <div class="item">
     <div class="row"><span><strong>Self-Driving Car CNN</strong> — CVI620 final project · Python, TensorFlow</span><span class="when">Apr 2026</span></div>
+    <p class="sub">github.com/JuanPRG/CVI620-group19</p>
     <ul>
       <li>Trained an Nvidia-style convolutional network in TensorFlow on ~45k simulator images with augmentation and steering-angle balancing, reaching a validation loss of 0.0115 and driving a full autonomous lap in the Udacity simulator.</li>
     </ul>
@@ -105,24 +117,8 @@
 
   <h2>Education</h2>
   <div class="item">
-    <div class="row"><span><strong>Advanced Diploma, Computer Programming and Analysis</strong> — Seneca Polytechnic, Toronto</span><span class="when">Graduated May 2026</span></div>
+    <div class="row"><span><strong>Advanced Diploma, Computer Programming and Analysis (CPA)</strong> — Seneca Polytechnic, Toronto, ON</span><span class="when">Graduated May 2026</span></div>
     <p class="sub">Relevant courses: Introduction to Programming using C (IPC144), Object-Oriented Programming in C++ (OOP244), Introduction to Linux (OPS145), Data Structures and Algorithms, Advanced Database Systems, Web Programming for Apps and Services, Cloud Computing (CCP555), Computer Vision (CVI620), Software Analysis and Design, Application Development</p>
-  </div>
-
-  <h2>Experience</h2>
-  <div class="item">
-    <div class="row"><span><strong>Co-op Support Services Officer (SLG Leader)</strong> — Seneca Polytechnic, Toronto, ON</span><span class="when">May 2025 – Jan 2026</span></div>
-    <ul>
-      <li>Collaborated with faculty and Learning Centre staff to plan and run peer-led study sessions for IPC144 (C programming), OOP244 (object-oriented C++) and OPS145 (Linux).</li>
-      <li>Facilitated sessions for first-year programming students, explaining C, C++ and Linux concepts to mixed-skill groups.</li>
-    </ul>
-  </div>
-  <div class="item">
-    <div class="row"><span><strong>Front Desk Clerk</strong> — Loblaw Companies Limited, Toronto, ON</span><span class="when">May 2023 – Dec 2025</span></div>
-    <ul>
-      <li>Trained and mentored new team members on procedures and service standards.</li>
-      <li>Resolved customer issues following established policies in a high-volume store.</li>
-    </ul>
   </div>
 
   <h2>Languages</h2>
