@@ -1,69 +1,277 @@
-<!DOCTYPE html>
-<html lang="en">
+<!doctype html>
+<html lang="en-CA">
 <head>
-    <meta charset="UTF-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="style.css">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300&display=swap" rel="stylesheet">
-    <title>Juego Ahorcado</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Juan Rivera — Software Developer</title>
+<meta name="description" content="Juan Rivera, software developer in Toronto. Shipped a Chrome Web Store extension with a live API, an Android game with LAN co-op, and an in-browser ML tool.">
+<meta property="og:title" content="Juan Rivera — Software Developer">
+<meta property="og:description" content="Software I ship, how I built it, and the numbers behind it.">
+<meta property="og:image" content="assets/tailorune.webp">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 16 16%22%3E%3Crect width=%2216%22 height=%2216%22 fill=%22%230c0b0a%22/%3E%3Cpath d=%22M7 2h2v4h4v2H9v6H7V8H3V6h4z%22 fill=%22%23c23a2b%22/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IM+Fell+English:ital@0;1&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="styles.css">
+<script type="importmap">{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js" } }</script>
+<script type="module" src="crowd.js"></script>
 </head>
 <body>
-    <header>
-        <img class="logoAlura" src= "Imagenes/logoAlura.png" alt="logo de Alura">
-    </header>
-    <main>
-        <div class="display-area">
-            <div class = "botones-inicio">
-                <button class = "iniciar-juego" onclick="iniciarjuego()">Iniciar juego</button>
-                <button class = "agregar-palabra" onclick="agregarPalabra()">Agregar nueva palabra</button>
-            </div>
+<a class="skip" href="#work">Skip to work</a>
+
+<header class="site-head">
+  <div class="wrap">
+    <a class="mark" href="#top" aria-label="Juan Rivera, home">Juan Rivera</a>
+    <nav aria-label="Main">
+      <ul>
+        <li><a href="#work">Work</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="resume.pdf">Resume</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero" aria-labelledby="hero-title">
+    <img class="hero-poster" src="assets/bpc.webp" width="1600" height="720" alt="">
+    <canvas id="crowd" role="img" aria-label="A crowd of hooded peasants from Black Powder Crusade shambling towards a torchlight that follows the pointer."></canvas>
+    <div class="hero-copy wrap">
+      <p class="eyebrow">Software developer · Toronto</p>
+      <h1 id="hero-title">Juan Rivera</h1>
+      <p class="lede">I build software people install: a Chrome Web Store extension with a live API, an Android game tuned on real phones, an ML tool that runs in the browser.</p>
+      <p class="facts">Seneca CPA 2026 · Open Work Permit · English &amp; Spanish</p>
+      <div class="actions">
+        <a class="btn primary" href="resume.pdf">Resume (PDF)</a>
+        <a class="btn" href="#work">See the work</a>
+        <a class="btn" href="https://github.com/JuanPRG">GitHub</a>
+      </div>
+    </div>
+    <div class="hero-note wrap">
+      <p>These are the Blighted Peasants from my game, running in your browser: the game's own meshes and baked animation, ported from its Godot shader to three.js. Move the pointer and they follow the light; click to fire.</p>
+      <p id="crowd-hud" class="hud" aria-hidden="true"></p>
+    </div>
+  </section>
+
+  <section class="proof" aria-label="Highlights">
+    <div class="wrap">
+      <dl>
+        <div><dt>Live</dt><dd>on the Chrome Web Store, plus a public REST API</dd></div>
+        <div><dt>470+</dt><dd>passing automated tests in Tailorune</dd></div>
+        <div><dt>37 <span class="to">→ 59</span></dt><dd>median FPS, late game on a Pixel 6a</dd></div>
+        <div><dt>0.623</dt><dd>IoU, browser segmentation model (baseline 0.392)</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="section wrap" id="work" aria-labelledby="work-title">
+    <div class="section-head">
+      <h2 id="work-title">Selected work</h2>
+      <p>Each project says what I did myself and what AI agents did.</p>
+    </div>
+
+    <article class="case" id="tailorune" aria-labelledby="t-title">
+      <div class="case-head">
+        <span class="case-num">01 — 2026, live</span>
+        <h3 id="t-title">Tailorune</h3>
+        <p class="pitch">A Chrome extension that tailors your resume and cover letter to any job posting. No account, no server, no invented experience.</p>
+        <ul class="tags"><li>JavaScript</li><li>Chrome MV3</li><li>Playwright</li><li>Vercel API</li><li>LLMs</li></ul>
+        <p class="links">
+          <a href="https://chromewebstore.google.com/detail/tailorune/chnibpoikgjckekkgpoeejdnmempllkh">Chrome Web Store</a>
+          <a href="https://github.com/JuanPRG/tailorune">Source</a>
+          <a href="https://tailorune-api.vercel.app/openapi.json">API spec</a>
+        </p>
+      </div>
+      <figure>
+        <img class="shot-tall" src="assets/tailorune.webp" width="720" height="1051" alt="Tailorune's popup after a run: resume selected, job details read from the posting, and a status line reporting 4 files saved in 11 seconds.">
+        <figcaption>The popup after a run: job read from the page, 4 files in Downloads.</figcaption>
+      </figure>
+      <div class="case-body">
+        <div>
+          <h4>Problem</h4>
+          <p>My first version was a Windows app with a local Python server and a 490 MB installer. Users didn't want to install it. AI resume tools also tend to invent employers, titles and numbers.</p>
         </div>
-
-        <div class="display-area2">
-                <textarea class="input-palabra" cols="40" rows="6" placeholder="Ingrese una palabra" maxlength="8"></textarea>
-                <div class="instrucciones-1">
-                    <img class="signoExclamacion" src="Imagenes/signoexclamacion.png" alt="signo de exclamacion">
-                    <p>Max. de 8 letras</p>
-                </div>
-
-                <div class="botones-guardarempezar">
-                    <button class = "guardar-empezar" onclick="guardarEmpezar()">Guardar y empezar</button>
-                    <button class = "cancelar" onclick="cancelar()">Cancelar</button>
-                </div>
-        </div >
-
-        <div class="display-area3">
-
-            <canvas class="canvas" width="600" height="400"></canvas>
-                <p id="intentos"> </p>
-
-            <div class = "letras-correctas">
-            </div>
-
-            <div class= "letras-incorrectas">
-
-            </div>
-
-            <div class="botones-nuevojuego-rendirse">
-                <button class = "nuevo-juego" onclick="cancelar()">Nuevo Juego</button>
-                <button class = "rendirse" onclick="cancelar()">Rendirse</button>
-            </div>
-        </div >
-
-        <div class = "gameover">
-            <img src="Imagenes/game_over.png" alt="logo de game over">
+        <div>
+          <h4>Decisions</h4>
+          <ul>
+            <li>Rebuilt it as a Manifest V3 extension. The pipeline runs in an offscreen document, so a run survives the popup closing.</li>
+            <li>Names, employers, titles and dates never reach the model. Only wording is rewritten, then a zero-token check flags made-up or vague bullets.</li>
+            <li>Failover across Gemini, Groq and OpenRouter, pinned by tests against the original Python version.</li>
+            <li>After an API key leaked into logs, keys only ever appear as fingerprints, with a regression test.</li>
+            <li>The same engine is a live REST API for AI agents: OpenAPI 3.1, bearer auth, async runs, 12-month audit trail.</li>
+          </ul>
         </div>
-
-        <div class = "youWin">
-            <img src="Imagenes/winner.png" alt="logo de youWin">
+        <div>
+          <h4>Results</h4>
+          <ul class="results">
+            <li>Published on the Chrome Web Store (v2.3.3)</li>
+            <li>470+ passing tests, including Playwright tests on the real extension</li>
+            <li>Live 7-endpoint API</li>
+            <li>0 of 57 test resumes failed text extraction</li>
+          </ul>
         </div>
+        <p class="role"><strong>How I built it</strong>I designed the product and its rules, decided to drop the backend, reviewed every change, wrote the test plans and handled the store releases. The code was written with Claude Code under that review.</p>
+      </div>
+    </article>
 
-    </main>
+    <article class="case" id="bpc" aria-labelledby="b-title">
+      <div class="case-head">
+        <span class="case-num">02 — 2026, in development</span>
+        <h3 id="b-title">Black Powder Crusade</h3>
+        <p class="pitch">An Android action roguelite with co-op for 2 to 4 phones on the same Wi-Fi, tuned to hold 60 FPS with hundreds of enemies on real phones.</p>
+        <ul class="tags"><li>Godot 4.7</li><li>GDScript</li><li>ENet</li><li>Shaders</li><li>Android</li></ul>
+        <p class="links"><span class="note">The code is private. I'm happy to walk through it or share a build.</span></p>
+      </div>
+      <figure>
+        <img src="assets/bpc.webp" width="1600" height="720" loading="lazy" alt="Gameplay at round 14 of 20: a knight surrounded by dozens of enemies around lava pits, with the frame counter reading 60 FPS.">
+        <figcaption>Round 14, captured on an Android phone by the automated device test harness.</figcaption>
+      </figure>
+      <div class="case-body">
+        <div>
+          <h4>Problem</h4>
+          <p>Hundreds of enemies and bullets plus a 3D view on a mid-range Pixel 6a, and real-time co-op over home Wi-Fi.</p>
+        </div>
+        <div>
+          <h4>Decisions</h4>
+          <ul>
+            <li>Profiling showed the slow frames were CPU-bound, not GPU-bound, so physics moved to 30 Hz with interpolation.</li>
+            <li>Bullet hits use a spatial grid instead of physics areas, saving about 4.6 ms per frame.</li>
+            <li>Each enemy type is one instanced draw call, animated on the GPU with textures baked in Blender.</li>
+            <li>Players joining co-op were silently losing inputs; the fix for a bandwidth cap in Godot's network setup is covered by a 4-phone test.</li>
+            <li>150+ headless test scripts, plus a harness that installs builds on phones, captures frames and checks for memory leaks.</li>
+          </ul>
+        </div>
+        <div>
+          <h4>Results</h4>
+          <ul class="results">
+            <li>Pixel 6a late-game FPS: 37 → 59</li>
+            <li>200 enemies and ~290 bullets at 60 FPS on a Pixel 10 Pro XL</li>
+            <li>APK size: 125 MB → 60 MB</li>
+            <li>Preview build for Android, Windows and macOS (Nov 2026)</li>
+          </ul>
+        </div>
+        <p class="role"><strong>How I built it</strong>I'm new to game development and built this with AI agents: Claude Code integrates and commits, Codex takes scoped tasks in separate branches. I set the design and direction, approved every commit and tested each step on two phones. Agents ran the profiling traces and found the network bug's cause; I caught both problems on device and verified the fixes.</p>
+      </div>
+    </article>
 
-<script src="script.js"></script>
+    <article class="case" id="studio" aria-labelledby="s-title">
+      <div class="case-head">
+        <span class="case-num">03 — 2026, live</span>
+        <h3 id="s-title">Studio Cutouts</h3>
+        <p class="pitch">Studio-style product cutouts and 360° spins from a phone video, entirely in the browser.</p>
+        <ul class="tags"><li>TypeScript</li><li>PyTorch</li><li>ONNX Runtime Web</li><li>WebGPU</li></ul>
+        <p class="links">
+          <a href="https://studio-cutouts.vercel.app">Live demo</a>
+          <a href="https://studio-cutouts.vercel.app/bench.html">Benchmarks</a>
+          <a href="https://github.com/JuanPRG/studio-cutouts">Source</a>
+        </p>
+      </div>
+      <figure>
+        <picture>
+          <source media="(prefers-reduced-motion: reduce)" srcset="assets/studio-poster.webp">
+          <img src="assets/studio.webp" width="720" height="360" loading="lazy" alt="Side by side: a phone walkaround of a red container on a tiled floor, and the same object as a clean studio spin generated in the browser.">
+        </picture>
+        <figcaption>Left: phone walkaround. Right: the studio spin made in the browser.</figcaption>
+      </figure>
+      <div class="case-body">
+        <div>
+          <h4>Problem</h4>
+          <p>Small sellers need clean product shots and spins without paying per image or uploading their photos to a server.</p>
+        </div>
+        <div>
+          <h4>Decisions</h4>
+          <ul>
+            <li>A compact segmentation model (4.5M parameters) exported to a 9.1 MB half-precision ONNX file.</li>
+            <li>Runs with ONNX Runtime Web on WebGPU, with a WebAssembly fallback.</li>
+            <li>Spin stabilization, 9:16 MP4 export and self-contained HTML embeds, all encoded in the browser.</li>
+          </ul>
+        </div>
+        <div>
+          <h4>Results</h4>
+          <ul class="results">
+            <li>IoU 0.623 on DIS-TE, vs 0.392 for the U²-Netp baseline</li>
+            <li>14 ms per frame on WebGPU (RTX 3070)</li>
+            <li>5-second video → 36-frame spin in about 3 s</li>
+          </ul>
+        </div>
+        <p class="role"><strong>How I built it</strong>An experiment in how far a directed agent workflow can go in two days: AI agents wrote the code. I set the goal, set up the local GPU training environment, ran the training and optimization passes, and tested the live app.</p>
+      </div>
+    </article>
+  </section>
+
+  <section class="section wrap" aria-labelledby="more-title">
+    <div class="section-head">
+      <h2 id="more-title">More work</h2>
+      <p>Coursework and contributions.</p>
+    </div>
+    <ul class="more">
+      <li>
+        <h3>Fragments</h3>
+        <p>Node.js REST service on AWS S3 and DynamoDB with Cognito sign-in, Dockerized, with GitHub Actions running lint, unit and integration tests and tagged deploys to ECR/ECS.</p>
+        <span class="meta">Seneca CCP555 · 2025</span>
+      </li>
+      <li>
+        <h3><a href="https://github.com/JuanPRG/CVI620-group19">Self-driving car CNN</a></h3>
+        <p>TensorFlow network trained on about 45k simulator images with augmentation and steering balancing; it drives a full autonomous lap.</p>
+        <span class="meta">CVI620 final project · 2026</span>
+      </li>
+      <li>
+        <h3>Nouran</h3>
+        <p>GSAP hero animation and a WebGL water-ripple intro for a brand website owned by another developer.</p>
+        <span class="meta">Contribution · 2026</span>
+      </li>
+    </ul>
+  </section>
+
+  <section class="section wrap" id="about" aria-labelledby="about-title">
+    <div class="section-head">
+      <h2 id="about-title">About</h2>
+    </div>
+    <div class="about-grid">
+      <div>
+        <p class="manifesto">I work with AI agents the way a lead works with a team: I write the spec, set the rules, review every change and test on real devices before anything ships.</p>
+        <p>I'm upfront about who wrote what, and I can walk you through the code I show here. Alongside school I worked in customer service and as a peer tutor, which is where I learned to explain technical things simply.</p>
+      </div>
+      <div class="skills">
+        <div><h4>Languages</h4><p>JavaScript, Python, TypeScript, GDScript, SQL, HTML/CSS, C, C++, Java</p></div>
+        <div><h4>Web &amp; APIs</h4><p>Chrome extensions (MV3), REST, OpenAPI, Node.js, Express, Next.js, Vite</p></div>
+        <div><h4>Testing</h4><p>Playwright, node:test, Jest, Vitest, pytest, Hurl, headless test runners</p></div>
+        <div><h4>Cloud &amp; DevOps</h4><p>AWS (ECS, ECR, S3, DynamoDB, Cognito), Vercel, Docker, GitHub Actions, Linux</p></div>
+        <div><h4>AI &amp; ML</h4><p>LLM APIs (Gemini, Groq, OpenRouter), provider failover, TensorFlow, PyTorch, ONNX Runtime Web</p></div>
+        <div><h4>Mobile &amp; graphics</h4><p>Godot 4, Android, ENet, shaders, GSAP, WebGL, Blender Python, Perfetto</p></div>
+      </div>
+    </div>
+    <div class="about-grid about-sub">
+      <div>
+        <h4>Education</h4>
+        <ul class="timeline">
+          <li><span class="when">Graduated May 2026</span><strong>Advanced Diploma, Computer Programming and Analysis</strong>Seneca Polytechnic, Toronto</li>
+        </ul>
+      </div>
+      <div>
+        <h4>Experience</h4>
+        <ul class="timeline">
+          <li><span class="when">May 2025 – Jan 2026</span><strong>SLG Leader (co-op), Seneca Polytechnic</strong>Ran peer study sessions for C programming, object-oriented C++ and Linux courses.</li>
+          <li><span class="when">May 2023 – Dec 2025</span><strong>Front Desk Clerk, Loblaw Companies Limited</strong>Trained new team members and resolved customer issues in a high-volume store.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="contact" id="contact" aria-labelledby="contact-title">
+  <div class="wrap">
+    <h2 id="contact-title">Let's <em>talk.</em></h2>
+    <p class="links">
+      <a href="mailto:Juanrg0493@gmail.com">Juanrg0493@gmail.com</a>
+      <a href="https://www.linkedin.com/in/juan-rivera-/">LinkedIn</a>
+      <a href="https://github.com/JuanPRG">GitHub</a>
+      <a href="resume.pdf">Resume (PDF)</a>
+    </p>
+    <div class="fine"><span>© 2026 Juan Rivera · Toronto, ON</span><span>HTML, CSS and three.js. No framework, no build step.</span></div>
+  </div>
+</footer>
 
 </body>
 </html>

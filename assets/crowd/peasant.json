@@ -1,0 +1,39 @@
+{
+ "vertices": 3010,
+ "indices": 7494,
+ "index32": false,
+ "vatWidth": 1230,
+ "rows": 72,
+ "offsets": {
+  "index": 0,
+  "uv": 14988,
+  "column": 39068,
+  "pos": 45088,
+  "nrm": 576448
+ },
+ "boundsLow": [
+  -1.0266,
+  -0.2867,
+  -2.1075
+ ],
+ "boundsHigh": [
+  1.2381,
+  2.0462,
+  1.3561
+ ],
+ "height": 1.7207,
+ "clips": {
+  "run": {
+   "start": 0,
+   "frames": 24,
+   "fps": 30,
+   "travel": 1.9422
+  },
+  "walk": {
+   "start": 25,
+   "frames": 46,
+   "fps": 30,
+   "travel": 0.6763
+  }
+ }
+}
