@@ -35,10 +35,10 @@ Clip rows and bounds are copied from `blighted_peasant_crowd.tres`; update them 
 
 ## Rebuild the resume PDF after editing `resume.html`
 
-From this folder (Microsoft Edge, headless; the separate profile lets it run while Edge is open):
+From this folder (Microsoft Edge, headless; the separate profile lets it run while Edge is open, and the `?t=` query stops it printing a cached copy):
 
 ```powershell
-& "C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe" --headless=new --disable-gpu --no-pdf-header-footer --user-data-dir="$env:TEMP\edge-pdf" --virtual-time-budget=8000 --print-to-pdf="$PWD\resume.pdf" "file:///$($PWD.Path -replace '\\','/')/resume.html"
+& "C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe" --headless=new --disable-gpu --no-pdf-header-footer --user-data-dir="$env:TEMP\edge-pdf" --virtual-time-budget=8000 --print-to-pdf="$PWD\resume.pdf" "file:///$($PWD.Path -replace '\\','/')/resume.html?t=$(Get-Date -UFormat %s)"
 ```
 
 ## Still to add
