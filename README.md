@@ -9,7 +9,7 @@ Personal portfolio of Juan Rivera, software developer in Toronto. HTML, CSS and 
 | `crowd.js` | Hero: the game's Blighted Peasant crowd, one instanced draw, animated from the game's vertex animation textures |
 | `assets/crowd/` | Packed peasant mesh + run/walk VAT rows (`peasant.bin` + `.json`), albedo and eye-glow textures |
 | `tools/pack-crowd.mjs` | Rebuilds `assets/crowd/` from the game repo |
-| `resume.html` | Print-styled resume (no phone number, since it's public) |
+| `resume.html` | Print-styled resume (includes phone number, by owner's choice) |
 | `resume.pdf` | Export of `resume.html`, linked from the site |
 | `assets/` | WebP images from the project repos |
 
@@ -35,10 +35,10 @@ Clip rows and bounds are copied from `blighted_peasant_crowd.tres`; update them 
 
 ## Rebuild the resume PDF after editing `resume.html`
 
-From this folder (Microsoft Edge, headless):
+From this folder (Microsoft Edge, headless; the separate profile lets it run while Edge is open):
 
 ```powershell
-& "C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe" --headless=new --disable-gpu --no-pdf-header-footer --virtual-time-budget=8000 --print-to-pdf="$PWD\resume.pdf" "file:///$($PWD.Path -replace '\\','/')/resume.html"
+& "C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe" --headless=new --disable-gpu --no-pdf-header-footer --user-data-dir="$env:TEMP\edge-pdf" --virtual-time-budget=8000 --print-to-pdf="$PWD\resume.pdf" "file:///$($PWD.Path -replace '\\','/')/resume.html"
 ```
 
 ## Still to add

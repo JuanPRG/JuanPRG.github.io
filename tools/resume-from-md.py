@@ -1,5 +1,5 @@
 """Builds resume.html's <main> from career/base-resume.md (everything above the Variants block).
-The public page drops the phone number; the header line is written here, not copied."""
+The header (name and contact line) is written in resume.html, not copied."""
 import html, re, sys
 
 md_path, html_path = sys.argv[1], sys.argv[2]
@@ -22,7 +22,7 @@ def close_item():
     if in_item: out.append("  </div>"); in_item = False
 
 for line in lines:
-    if not line or line.startswith("# ") or line.startswith("Toronto, ON |") or line.startswith("Open Work Permit"):
+    if not line or line.startswith("# ") or line.startswith("Toronto, ON |"):
         continue
     if line.startswith("## "):
         close_item(); section = line[3:]
