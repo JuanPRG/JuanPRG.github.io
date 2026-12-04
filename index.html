@@ -77,11 +77,21 @@
         <h3 id="b-title">Black Powder Crusade</h3>
         <p class="pitch">An Android action roguelite with co-op for 2 to 4 phones on the same Wi-Fi, tuned to hold 60 FPS with hundreds of enemies on real phones.</p>
         <ul class="tags"><li>Godot 4.7</li><li>GDScript</li><li>ENet</li><li>Shaders</li><li>Android</li></ul>
-        <p class="links"><span class="note">The code is private. I'm happy to walk through it or share a build.</span></p>
+        <p class="links"><a href="#bpc-demo">Play the demo in your browser</a><span class="note">The code is private. I'm happy to walk through it or share a build.</span></p>
       </div>
       <figure>
         <iframe class="video" src="https://www.youtube-nocookie.com/embed/fLvl8ix444o?rel=0" title="Black Powder Crusade trailer" loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
         <figcaption>Trailer, 43 s, captured in-engine. <a href="https://youtu.be/fLvl8ix444o">Watch on YouTube</a>.</figcaption>
+      </figure>
+      <figure class="demo" id="bpc-demo">
+        <div class="demo-frame">
+          <img src="assets/bpc.webp" alt="Black Powder Crusade in play: the Templar in a crowd of peasants" loading="lazy" width="1600" height="720">
+          <div class="demo-start">
+            <button class="btn primary" type="button" data-demo="/bpc-demo/">Play the demo</button>
+            <p>Runs in your browser · about 130 MB the first time · Wi-Fi recommended</p>
+          </div>
+        </div>
+        <figcaption>Playable demo, Abbot's Gate: ten rounds, the Thorn Abbot at round 5 and the Shadow at 10. <em>Showcase</em> takes no damage; <em>Demo</em> is the real thing. Mouse or touch; landscape on phones. <a href="/bpc-demo/">Open it full screen</a>.</figcaption>
       </figure>
       <div class="case-body">
         <div>
@@ -274,5 +284,18 @@
   </div>
 </footer>
 
+<script>
+  // The demo loads only when asked: it is ~130 MB, too much to fetch for every visit.
+  document.querySelector("[data-demo]").addEventListener("click", e => {
+    const frame = document.createElement("iframe");
+    frame.src = e.currentTarget.dataset.demo;
+    frame.title = "Black Powder Crusade demo";
+    frame.allow = "fullscreen; autoplay; gamepad";
+    frame.allowFullscreen = true;
+    const box = e.currentTarget.closest(".demo-frame");
+    box.replaceChildren(frame);
+    frame.focus();
+  });
+</script>
 </body>
 </html>

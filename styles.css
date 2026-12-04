@@ -128,6 +128,14 @@ a:hover { color: var(--gold); text-decoration-color: var(--gold); }
 .case figure .shot-tall { width: auto; max-height: 36rem; margin-inline: auto; border: 0; padding: clamp(1rem, 3vw, 2.5rem); background: radial-gradient(circle at 50% 40%, #1d2a24, var(--bg-2) 70%); box-sizing: content-box; max-width: calc(100% - 2 * clamp(1rem, 3vw, 2.5rem)); }
 .case .video { display: block; width: 100%; aspect-ratio: 16 / 9; border: 1px solid var(--rule); background: var(--bg-2); }
 figcaption { font: .74rem var(--f-mono); color: var(--muted); margin-top: .7rem; }
+/* The playable demo: a poster with a start button until clicked, then the game in an iframe */
+.case figure.demo { grid-column: 1 / -1; grid-row: auto; }
+.demo-frame { position: relative; aspect-ratio: 16 / 9; border: 1px solid var(--rule); background: var(--bg-2); overflow: hidden; }
+.demo-frame img, .demo-frame iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.case figure .demo-frame img { object-fit: cover; filter: brightness(.45) saturate(.85); border: 0; }
+.demo-start { position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; gap: 1rem; text-align: center; padding: 1rem; }
+.demo-start p { margin: 0; font: .78rem var(--f-mono); color: var(--ink); text-shadow: 0 1px 8px rgb(0 0 0 / .8); }
+.demo-start .btn { font-size: 1rem; padding: 1rem 1.8rem; }
 .case-body { display: grid; gap: clamp(1.5rem, 1rem + 2vw, 3rem); }
 @media (min-width: 48rem) { .case-body { grid-template-columns: 1.1fr 1.1fr .9fr; } }
 .case-body li { padding-left: 1rem; position: relative; }
